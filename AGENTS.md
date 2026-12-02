@@ -9,7 +9,7 @@ This project follows the ASIDE standard; run
 `python3 /Users/emmett/workspace/macacloud/maca-project-aside/tools/check-aside.py .`
 from this directory to compare the stamp below with the framework checkout.
 
-aside: d05a224f99669c3035c8e9a51454fba46d1cb4d8
+aside: bed5b64d7915dd87729b9451af3898ef2384308a
 
 ## Reading order
 
