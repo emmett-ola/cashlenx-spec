@@ -65,6 +65,7 @@ Columns:
 | 1.1.7 | — | none | accepted | Correct the delivery model (App/Website publish through CI and their platform, the Server is started by the owner's lifecycle scripts), purge the retired Confluence page, and back-fill the version tags | [1.1.7](1.1.7.md) |
 | 1.1.8 | — | none | specification only | Re-align with ASIDE after the 2026-11-22 standard correction; re-measured 23/23 spec standard and 7/7, 6/7, 7/7 baseline | [1.1.8](1.1.8.md) |
 | 1.1.9 | `66c2242edd3f59440cec7dcbeaca6bfb43eabd06` | none | delivered, not accepted | Own log output in configuration: directory, name template, daily/hourly/size rolling, retention via `.env*`, and JSON on stdout for collectors | [1.1.9](1.1.9.md) |
+| 1.1.10 | `a2e30c380db50eddbb7fe0cda525e90caa2970bd` | Server `a2e30c380db50eddbb7fe0cda525e90caa2970bd` on Production sj1 (main not promoted) | delivered, not accepted | Truthful nerdctl image-identity self-check, recreate-when-changed start, repository-owned scheduled backups and systemd timer, portable detached restore drill | [1.1.10](1.1.10.md) |
 
 ## Rules
 

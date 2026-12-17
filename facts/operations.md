@@ -446,12 +446,20 @@ encrypts the package, and publishes an external SHA-256 sidecar atomically. It
 prunes only matching completed artifacts inside the selected tier after a new
 artifact succeeds. Defaults retain 7 daily, 4 weekly, and 12 monthly artifacts.
 
-The deployment scheduler runs the daily tier every day, weekly and monthly tiers
-in their selected windows, serializes runs, and alerts on a non-zero exit or a
-stale secret-free `status/latest.json`. Backup storage, passphrase custody, and
-notification delivery use failure domains separate from the application node.
-The intended recovery point is 24 hours and the intended recovery time is 4
-hours.
+The Server owns the scheduler entry point and root installation artifacts alongside
+the backup scripts. `scripts/data-protection/scheduled-backup.sh` selects the daily
+tier every day, the weekly tier on Sundays and the monthly tier on day 1 from the
+configured `TIMEZONE` (default `Asia/Shanghai`), runs them daily → weekly → monthly,
+serializes overlapping invocations with a lock under `BACKUP_ROOT`, and stops on the
+first failure with its exit code. `cashlenx-backup.service` and `cashlenx-backup.timer`
+define a root oneshot and a daily 03:30 Asia/Shanghai timer with `Persistent=true`;
+`install-schedule.sh` installs/enables them without starting the timer, refuses
+unowned units, and supports uninstall. Failure notification and stale-status alerting
+remain deployment-owned. Backup storage, passphrase custody, and notification delivery
+are required to use failure domains separate from the application node; on the current
+Production host the backup root and passphrase file still share the node and no
+off-node copy or notification delivery is installed (open operator decision). The
+intended recovery point is 24 hours and the intended recovery time is 4 hours.
 
 The restore-drill entry point verifies both checksum layers, decrypts into a
 restricted temporary directory, rejects unsafe archive paths, restores into an
