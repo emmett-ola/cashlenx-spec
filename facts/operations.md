@@ -455,11 +455,10 @@ first failure with its exit code. `cashlenx-backup.service` and `cashlenx-backup
 define a root oneshot and a daily 03:30 Asia/Shanghai timer with `Persistent=true`;
 `install-schedule.sh` installs/enables them without starting the timer, refuses
 unowned units, and supports uninstall. Failure notification and stale-status alerting
-remain deployment-owned. Backup storage, passphrase custody, and notification delivery
-are required to use failure domains separate from the application node; on the current
-Production host the backup root and passphrase file still share the node and no
-off-node copy or notification delivery is installed (open operator decision). The
-intended recovery point is 24 hours and the intended recovery time is 4 hours.
+remain deployment-owned. Owner decision 2026-12-17: no off-node backup copy is required;
+the local backup artifacts on the Server host are the accepted recovery scope, with the
+passphrase file kept on the same host. The intended recovery point is 24 hours and the
+intended recovery time is 4 hours.
 
 The restore-drill entry point verifies both checksum layers, decrypts into a
 restricted temporary directory, rejects unsafe archive paths, restores into an
